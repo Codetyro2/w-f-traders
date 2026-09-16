@@ -126,6 +126,19 @@ nav.site .row{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;alig
 .pack .perks div{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--color-neutral-300)}
 .pack .perks i{color:var(--color-accent-300);margin-top:3px}
 
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:34px 0 22px}
+.tier{display:flex;flex-direction:column;padding:24px 22px;border-radius:var(--radius-md);background:var(--color-surface);box-shadow:var(--shadow-sm);border:1px solid transparent;transition:border-color .2s,box-shadow .2s,transform .2s}
+.tier:hover{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.tier .dur{font-family:var(--font-heading);font-size:17px;letter-spacing:-.01em}
+.tier .amt{font-family:var(--font-heading);font-size:34px;letter-spacing:-.035em;margin:12px 0 2px;line-height:1}
+.tier .unit{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--color-neutral-500)}
+.tier .note{font-size:13px;color:var(--color-neutral-400);margin:12px 0 20px;flex:1}
+.tier .btn{margin-top:auto}
+.tier.feature{background:var(--color-accent-900);box-shadow:var(--shadow-md)}
+.tier.feature .note{color:var(--color-accent-200)}
+.tier-flag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent-200);margin-bottom:10px}
+@media(max-width:700px){.tiers{grid-template-columns:1fr}}
+
 .faq{border-radius:var(--radius-md);background:var(--color-surface);box-shadow:var(--shadow-sm);overflow:hidden}
 .faq>button{width:100%;text-align:left;background:transparent;border:0;cursor:pointer;padding:16px 18px;
   display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--color-text);font-family:var(--font-body);font-size:15px}
@@ -184,7 +197,7 @@ footer .base{max-width:1180px;margin:26px auto 0;padding-top:20px;border-top:1px
       <a href="#access" data-nav="access">What You Get</a>
       <a href="#testimonials" data-nav="testimonials">Testimonials</a>
       <a href="#progress" data-nav="progress">Progress</a>
-      <a class="btn btn-primary" href="#pricing" data-buy style="font-size:13px">Access to the course</a>
+      <a class="btn btn-primary" href="#pricing" data-buy style="font-size:13px">Choose a plan</a>
     </div>
   </div>
   <div id="progressbar"></div>
@@ -201,7 +214,7 @@ footer .base{max-width:1180px;margin:26px auto 0;padding-top:20px;border-top:1px
       <p style="font-size:17px;color:var(--color-neutral-400);max-width:460px;margin:0 0 28px;text-wrap:pretty">
         A wellness and fitness course you follow at your own pace. Videos, PDF guides and a diet chart where one applies — all delivered digitally after payment.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-primary" href="#pricing" data-buy style="padding:12px 22px">Access to the course</a>
+        <a class="btn btn-primary" href="#pricing" data-buy style="padding:12px 22px">Choose a plan</a>
       </div>
       <div class="stats">
         <div><div class="num" id="statMembers">0</div><div class="lbl">Active Members</div></div>
@@ -324,22 +337,50 @@ footer .base{max-width:1180px;margin:26px auto 0;padding-top:20px;border-top:1px
 <!-- PRICING -->
 <section id="pricing" class="tinted"><div class="wrap">
   <span class="tag tag-accent">One-Time Payment</span>
-  <h2 class="eyebrow-h2">One pack, everything included</h2>
-  <p class="lede" style="max-width:620px">Once you make the payment you will be accessible to PDFs, videos and diet chart if any. A single payment — no tiers, no renewals, and payments already made are non-refundable.</p>
-  <div class="card pack">
-    <div class="card-title" style="font-size:22px">ZenLife Course Access</div>
-    <div style="display:flex;align-items:baseline;gap:8px;margin:12px 0 6px">
-      <span class="price">$50</span><span style="color:var(--color-neutral-500);font-size:14px">one-time</span></div>
-    <p style="color:var(--color-neutral-400);font-size:14px;margin:0 0 20px">Full access to every video, PDF guide and your diet chart.</p>
-    <div class="perks">
-      <div><i class="ph ph-check"></i>Full course video library</div>
-      <div><i class="ph ph-check"></i>All PDF guides and worksheets</div>
-      <div><i class="ph ph-check"></i>Diet chart, where one applies</div>
-      <div><i class="ph ph-check"></i>Self-paced — no scheduled sessions</div>
-      <div><i class="ph ph-check"></i>Progress tracking</div>
-      <div><i class="ph ph-check"></i>Lifetime access to the shared material</div>
+  <h2 class="eyebrow-h2">Choose your service period</h2>
+  <p class="lede" style="max-width:620px">Every period includes the same material — videos, PDF guides and your diet chart where one applies. One payment per period, nothing renews automatically, and payments already made are non-refundable.</p>
+
+  <div class="tiers">
+    <div class="tier">
+      <div class="dur">35 Days Service</div>
+      <div class="amt">$499</div><div class="unit">one-time</div>
+      <p class="note">A short run for anyone who wants to start with the material before committing to a longer period.</p>
+      <button class="btn btn-secondary btn-block" data-buy data-plan="35 Days Service" data-price="$499">Access to the course</button>
     </div>
-    <button class="btn btn-primary btn-block" id="buyBtn" data-buy>Access to the course</button>
+    <div class="tier">
+      <div class="dur">3 Months Service</div>
+      <div class="amt">$999</div><div class="unit">one-time</div>
+      <p class="note">A full quarter of access to the course library and your diet chart.</p>
+      <button class="btn btn-secondary btn-block" data-buy data-plan="3 Months Service" data-price="$999">Access to the course</button>
+    </div>
+    <div class="tier">
+      <div class="dur">6 Months Service</div>
+      <div class="amt">$1599</div><div class="unit">one-time</div>
+      <p class="note">Half a year, for building the routine rather than trying it.</p>
+      <button class="btn btn-secondary btn-block" data-buy data-plan="6 Months Service" data-price="$1599">Access to the course</button>
+    </div>
+    <div class="tier feature">
+      <span class="tier-flag">Most chosen</span>
+      <div class="dur">12 Months Service</div>
+      <div class="amt">$3099</div><div class="unit">one-time</div>
+      <p class="note">A year of access — the period most people work through the whole programme in.</p>
+      <button class="btn btn-primary btn-block" data-buy data-plan="12 Months Service" data-price="$3099">Access to the course</button>
+    </div>
+    <div class="tier">
+      <div class="dur">18 Months Service</div>
+      <div class="amt">$4900</div><div class="unit">one-time</div>
+      <p class="note">The longest period, for anyone who wants the material on hand well past the first year.</p>
+      <button class="btn btn-secondary btn-block" data-buy data-plan="18 Months Service" data-price="$4900">Access to the course</button>
+    </div>
+  </div>
+
+  <div class="perks" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 26px;max-width:860px">
+    <div style="display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--color-neutral-300)"><i class="ph ph-check" style="color:var(--color-accent-300);margin-top:3px"></i>Full course video library</div>
+    <div style="display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--color-neutral-300)"><i class="ph ph-check" style="color:var(--color-accent-300);margin-top:3px"></i>All PDF guides and worksheets</div>
+    <div style="display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--color-neutral-300)"><i class="ph ph-check" style="color:var(--color-accent-300);margin-top:3px"></i>Diet chart, where one applies</div>
+    <div style="display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--color-neutral-300)"><i class="ph ph-check" style="color:var(--color-accent-300);margin-top:3px"></i>Self-paced — no scheduled sessions</div>
+    <div style="display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--color-neutral-300)"><i class="ph ph-check" style="color:var(--color-accent-300);margin-top:3px"></i>Progress tracking</div>
+    <div style="display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--color-neutral-300)"><i class="ph ph-check" style="color:var(--color-accent-300);margin-top:3px"></i>Material stays with you after the period ends</div>
   </div>
 </div></section>
 
@@ -358,7 +399,7 @@ footer .base{max-width:1180px;margin:26px auto 0;padding-top:20px;border-top:1px
     <div class="faq open"><button><span>Why are payments non-refundable?</span><i class="ph ph-minus"></i></button>
       <div class="ans">Payment releases digital material — PDFs, videos and your diet chart — which cannot be returned once it has been shared with you. Ask us anything before paying and we will answer first.</div></div>
     <div class="faq"><button><span>What exactly do I pay for?</span><i class="ph ph-plus"></i></button>
-      <div class="ans">One payment for one pack: the full video library, every PDF guide and a diet chart where one applies. There are no tiers and nothing renews automatically.</div></div>
+      <div class="ans">One payment for the service period you choose — 35 days, 3, 6, 12 or 18 months. Every period includes the same material: the full video library, every PDF guide and a diet chart where one applies. Nothing renews automatically.</div></div>
     <div class="faq"><button><span>When do I receive the material?</span><i class="ph ph-plus"></i></button>
       <div class="ans">Your PDFs, video links and diet chart (if any) are sent to your email and WhatsApp within 24 hours of payment. Because they are delivered digitally, they are not refundable once shared.</div></div>
     <div class="faq"><button><span>A payment failed or was charged twice.</span><i class="ph ph-plus"></i></button>
@@ -421,7 +462,7 @@ footer .base{max-width:1180px;margin:26px auto 0;padding-top:20px;border-top:1px
   <div class="dialog">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
       <div><div class="dialog-title" style="font-size:21px">Secure Checkout</div>
-        <div style="font-size:14px;color:var(--color-neutral-400);margin-top:4px">ZenLife Course Access — $50 one-time</div></div>
+        <div style="font-size:14px;color:var(--color-neutral-400);margin-top:4px" id="ckPlan">ZenLife Course Access</div></div>
       <button class="btn btn-icon" data-close="checkout" aria-label="Close checkout"><i class="ph ph-x"></i></button>
     </div>
     <form id="ckForm" style="display:grid;gap:14px;margin-top:22px">
@@ -432,11 +473,11 @@ footer .base{max-width:1180px;margin:26px auto 0;padding-top:20px;border-top:1px
         <input type="checkbox" id="ck-agree" style="margin-top:3px;accent-color:#9184d9">
         <span>I understand that all payments are non-refundable.</span></label>
       <div id="ckError" style="display:none;font-size:13px;color:var(--color-accent-200);background:var(--color-accent-900);border-radius:var(--radius-sm);padding:10px 12px"></div>
-      <button class="btn btn-primary btn-block" type="submit" id="ckSubmit" style="padding:12px">Pay $50 — access the course</button>
+      <button class="btn btn-primary btn-block" type="submit" id="ckSubmit" style="padding:12px">Continue to payment</button>
 
       <!-- ▼▼ PASTE YOUR PAYGLOCAL EMBED INSIDE THIS DIV ▼▼ -->
       <div id="payglocalSlot" style="display:none;justify-items:center;gap:8px">
-        <div style="font-size:12.5px;color:var(--color-neutral-400);text-align:center">Details confirmed. Continue with PayGlocal to pay $50.</div>
+        <div style="font-size:12.5px;color:var(--color-neutral-400);text-align:center">Details confirmed. Continue with PayGlocal to complete your payment.</div>
         <form><script src="https://oneclick.payglocal.in/simple.js" data-pb-id="pb_tvNdb66kEtMw"></script></form>
       </div>
       <!-- ▲▲ END PAYGLOCAL EMBED ▲▲ -->
@@ -603,7 +644,11 @@ function startPayment(buyer, onError, onSuccess){
   /* Every [data-buy] element opens checkout — nav CTA, hero CTA, pricing button. */
   document.querySelectorAll('[data-buy]').forEach(function(el){
     el.addEventListener('click', function(e){
+      var plan = el.getAttribute('data-plan'), price = el.getAttribute('data-price');
+      if(!plan){ return; }            /* nav / hero CTAs just scroll to pricing */
       e.preventDefault();
+      document.getElementById('ckPlan').textContent = plan + ' — ' + price + ' one-time';
+      document.getElementById('ckSubmit').textContent = 'Pay ' + price + ' — access the course';
       form.style.display = 'grid'; done.style.display = 'none'; err.style.display = 'none';
       document.getElementById('payglocalSlot').style.display = 'none';
       document.getElementById('ckSubmit').style.display = 'block';
