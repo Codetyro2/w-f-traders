@@ -453,22 +453,24 @@ footer .base{max-width:1180px;margin:26px auto 0;padding-top:20px;border-top:1px
       <div id="ckError" style="display:none;font-size:13px;color:var(--color-accent-200);background:var(--color-accent-900);border-radius:var(--radius-sm);padding:10px 12px"></div>
       <button class="btn btn-primary btn-block" type="submit" id="ckSubmit" style="padding:12px">Continue to payment</button>
 
-      <!-- ▼▼ PASTE YOUR PAYGLOCAL EMBED INSIDE THIS DIV ▼▼ -->
-      <div id="payglocalSlot" style="display:none;justify-items:center;gap:8px">
-        <div style="font-size:12.5px;color:var(--color-neutral-400);text-align:center">Details confirmed. Continue with PayGlocal to complete your payment.</div>
-        <div class="pg-pay">
-          <button type="button" class="pg-paybtn" id="pgPayNow">Pay Now</button>
-          <div class="pg-meta">
-            <span><i class="ph ph-credit-card" aria-hidden="true"></i><b>Visa</b>, <b>Mastercard</b> &amp; more</span>
-            <span><i class="ph-fill ph-shield-check" aria-hidden="true" style="color:#4d8df0"></i>Secured By <b style="color:#4d8df0">PayGlocal</b></span>
-          </div>
-          <div id="pgNote" style="display:none;font-size:12px;color:var(--color-neutral-400);text-align:center">The payment window couldn't load here. Please try again on the live site.</div>
-        </div>
-      </div>
-      <!-- ▲▲ END PAYGLOCAL EMBED ▲▲ -->
-
-      <div style="font-size:12px;color:var(--color-neutral-500);text-align:center">Secured · 256-bit encryption · Material sent via email &amp; WhatsApp</div>
     </form>
+
+    <!-- ▼▼ PAYGLOCAL BUTTON (shown after details are confirmed) ▼▼ -->
+    <div id="payglocalSlot" style="display:none;gap:10px;margin-top:14px">
+      <div style="font-size:12.5px;color:var(--color-neutral-400);text-align:center">Details confirmed. Continue with PayGlocal to complete your payment.</div>
+      <form id="pgEmbed" style="display:grid;justify-items:center"><script src="https://oneclick.payglocal.in/simple.js" data-pb-id="pb_tvNdb66kEtMw"></script></form>
+      <div class="pg-pay" id="pgFallback" style="display:none">
+        <button type="button" class="pg-paybtn" id="pgPayNow">Pay Now</button>
+        <div class="pg-meta">
+          <span><i class="ph ph-credit-card" aria-hidden="true"></i><b>Visa</b>, <b>Mastercard</b> &amp; more</span>
+          <span><i class="ph-fill ph-shield-check" aria-hidden="true" style="color:#4d8df0"></i>Secured By <b style="color:#4d8df0">PayGlocal</b></span>
+        </div>
+        <div id="pgNote" style="display:none;font-size:12px;color:var(--color-neutral-400);text-align:center">The PayGlocal payment button didn't load. Please refresh the page, or turn off any ad blocker, and try again.</div>
+      </div>
+    </div>
+    <!-- ▲▲ END PAYGLOCAL BUTTON ▲▲ -->
+
+    <div id="ckFoot" style="margin-top:14px;font-size:12px;color:var(--color-neutral-500);text-align:center">Secured · 256-bit encryption · Material sent via email &amp; WhatsApp</div>
     <div id="ckDone" style="display:none;text-align:center;padding:26px 0 6px">
       <i class="ph-fill ph-check-circle" style="font-size:48px;color:var(--color-accent-300)"></i>
       <div style="font-family:var(--font-heading);font-size:20px;margin-top:12px">You have access to the course.</div>
@@ -477,9 +479,6 @@ footer .base{max-width:1180px;margin:26px auto 0;padding-top:20px;border-top:1px
     </div>
   </div>
 </div>
-
-<!-- PayGlocal's own button, kept hidden; the blue Pay Now button clicks it -->
-<form class="pg-embed" id="pgEmbed"><script src="https://oneclick.payglocal.in/simple.js" data-pb-id="pb_tvNdb66kEtMw"></script></form>
 
 <script>
 /* ── Hero counters ─────────────────────────────────────── */
@@ -623,11 +622,25 @@ function startPayment(buyer, onError, onSuccess){
   submit.style.display = 'none';
   slot.style.display = 'grid';
   slot.scrollTop = 0;
+  /* PayGlocal's own button shows inside #pgEmbed. If it hasn't
+     drawn anything (script blocked), show the styled fallback. */
+  var embed = document.getElementById('pgEmbed'),
+      fallback = document.getElementById('pgFallback');
+  function rendered(){
+    return Array.prototype.some.call(embed.children, function(c){ return c.tagName !== 'SCRIPT'; });
+  }
+  fallback.style.display = 'none';
+  setTimeout(function(){ if(!rendered()) fallback.style.display = 'grid'; }, 1500);
 }
-/* Pay Now: hands the click to PayGlocal's own button inside #pgEmbed. */
+/* Fallback Pay Now: tries PayGlocal's button if it has appeared since. */
 document.getElementById('pgPayNow').addEventListener('click', function(){
-  var real = document.querySelector('#pgEmbed button, #pgEmbed a, #pgEmbed input[type=submit], #pgEmbed [role=button]');
-  if(real){ real.click(); } else { document.getElementById('pgNote').style.display = 'block'; }
+  var embed = document.getElementById('pgEmbed'),
+      real = embed.querySelector('button, a, input[type=submit], [role=button]');
+  if(real){ real.click(); return; }
+  if(Array.prototype.some.call(embed.children, function(c){ return c.tagName !== 'SCRIPT'; })){
+    document.getElementById('pgFallback').style.display = 'none'; return;
+  }
+  document.getElementById('pgNote').style.display = 'block';
 });
 
 /* ── Checkout ─────────────────────────────────────────── */
