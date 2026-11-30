@@ -154,6 +154,16 @@ footer .base{max-width:1180px;margin:26px auto 0;padding-top:20px;border-top:1px
 #checkout{z-index:90}
 #legal{z-index:95}
 #checkout .dialog{width:min(430px,100%);padding:28px}
+.pg-pay{width:100%;display:grid;gap:9px}
+.pg-paybtn{display:block;width:100%;padding:15px 20px;border:0;border-radius:9px;background:#0a5ccf;color:#fff;
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:19px;font-weight:700;letter-spacing:.02em;
+  text-transform:uppercase;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.18);transition:background .15s}
+.pg-paybtn:hover{background:#084fb3}
+.pg-paybtn:focus-visible{outline:3px solid #8fb6ff;outline-offset:2px}
+.pg-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--color-neutral-400)}
+.pg-meta span{display:inline-flex;align-items:center;gap:6px}
+.pg-meta b{font-weight:700;color:var(--color-text)}
+.pg-embed{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #legal .dialog{width:100%;max-width:620px;padding:28px}
 #legalBody{margin-top:22px;max-height:52vh;overflow:auto;padding-right:8px;display:grid;gap:18px}
 #legalBody h4{font-family:var(--font-heading);font-weight:500;font-size:15px;color:var(--color-accent-200);margin:0}
@@ -197,6 +207,13 @@ footer .base{max-width:1180px;margin:26px auto 0;padding-top:20px;border-top:1px
   <div class="glow" style="bottom:-160px;right:-100px;width:420px;height:420px;animation-duration:12s;background:radial-gradient(circle,color-mix(in srgb,#4c5397 24%,transparent),transparent 70%)"></div>
   <div class="hero-grid">
     <div>
+      <div class="pg-pay" style="max-width:380px;margin:0 0 30px">
+        <button type="button" class="pg-paybtn" data-buy data-plan="ZenLife Course Access">Pay Now</button>
+        <div class="pg-meta">
+          <span><i class="ph ph-credit-card" aria-hidden="true"></i><b>Visa</b>, <b>Mastercard</b> &amp; more</span>
+          <span><i class="ph-fill ph-shield-check" aria-hidden="true" style="color:#4d8df0"></i>Secured By <b style="color:#4d8df0">PayGlocal</b></span>
+        </div>
+      </div>
       <span class="tag tag-outline" style="gap:6px"><i class="ph ph-sparkle"></i>&nbsp;Self-paced digital course</span>
       <h1>Wellness and Fitness<br><span style="color:var(--color-accent-300)">Enterprises</span></h1>
       <p style="font-size:17px;color:var(--color-neutral-400);max-width:460px;margin:0 0 28px;text-wrap:pretty">
@@ -439,7 +456,14 @@ footer .base{max-width:1180px;margin:26px auto 0;padding-top:20px;border-top:1px
       <!-- ▼▼ PASTE YOUR PAYGLOCAL EMBED INSIDE THIS DIV ▼▼ -->
       <div id="payglocalSlot" style="display:none;justify-items:center;gap:8px">
         <div style="font-size:12.5px;color:var(--color-neutral-400);text-align:center">Details confirmed. Continue with PayGlocal to complete your payment.</div>
-        <form><script src="https://oneclick.payglocal.in/simple.js" data-pb-id="pb_tvNdb66kEtMw"></script></form>
+        <div class="pg-pay">
+          <button type="button" class="pg-paybtn" id="pgPayNow">Pay Now</button>
+          <div class="pg-meta">
+            <span><i class="ph ph-credit-card" aria-hidden="true"></i><b>Visa</b>, <b>Mastercard</b> &amp; more</span>
+            <span><i class="ph-fill ph-shield-check" aria-hidden="true" style="color:#4d8df0"></i>Secured By <b style="color:#4d8df0">PayGlocal</b></span>
+          </div>
+          <div id="pgNote" style="display:none;font-size:12px;color:var(--color-neutral-400);text-align:center">The payment window couldn't load here. Please try again on the live site.</div>
+        </div>
       </div>
       <!-- ▲▲ END PAYGLOCAL EMBED ▲▲ -->
 
@@ -453,6 +477,9 @@ footer .base{max-width:1180px;margin:26px auto 0;padding-top:20px;border-top:1px
     </div>
   </div>
 </div>
+
+<!-- PayGlocal's own button, kept hidden; the blue Pay Now button clicks it -->
+<form class="pg-embed" id="pgEmbed"><script src="https://oneclick.payglocal.in/simple.js" data-pb-id="pb_tvNdb66kEtMw"></script></form>
 
 <script>
 /* ── Hero counters ─────────────────────────────────────── */
@@ -597,6 +624,11 @@ function startPayment(buyer, onError, onSuccess){
   slot.style.display = 'grid';
   slot.scrollTop = 0;
 }
+/* Pay Now: hands the click to PayGlocal's own button inside #pgEmbed. */
+document.getElementById('pgPayNow').addEventListener('click', function(){
+  var real = document.querySelector('#pgEmbed button, #pgEmbed a, #pgEmbed input[type=submit], #pgEmbed [role=button]');
+  if(real){ real.click(); } else { document.getElementById('pgNote').style.display = 'block'; }
+});
 
 /* ── Checkout ─────────────────────────────────────────── */
 (function(){
