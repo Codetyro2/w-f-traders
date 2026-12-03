@@ -182,17 +182,23 @@ footer .base{max-width:1160px;margin:24px auto 0;padding-top:18px;border-top:1px
 <section id="top">
   <div class="hero-grid">
     <div>
-      <div class="pg-pay" style="max-width:380px;margin:0 0 30px">
-        <button type="button" class="pg-paybtn" data-buy>Pay Now</button>
-        <div class="pg-meta">
+      <!-- ▼▼ PAYGLOCAL BUTTON — opens the payment gateway directly ▼▼ -->
+      <div id="payArea" style="max-width:380px;margin:0 0 30px;display:grid;gap:8px;scroll-margin-top:110px">
+        <form id="pgEmbed"><script src="https://oneclick.payglocal.in/simple.js" data-pb-id="pb_tvNdb66kEtMw"></script></form>
+        <div class="pg-pay" id="pgFallback" style="display:none">
+          <button type="button" class="pg-paybtn" id="pgPayNow">Pay Now</button>
+          <div class="pg-meta">
           <span><i class="ph ph-credit-card" aria-hidden="true"></i><span><b>Visa</b>, <b>Mastercard</b> &amp; more</span></span>
           <span><i class="ph-fill ph-shield-check" aria-hidden="true" style="color:#0a5ccf"></i><span>Secured By <b style="color:#0a5ccf">PayGlocal</b></span></span>
         </div>
+          <div id="pgNote" style="display:none;font-size:12px;color:var(--ink-3)">The PayGlocal payment button didn't load. Please refresh the page, or turn off any ad blocker, and try again.</div>
+        </div>
       </div>
+      <!-- ▲▲ END PAYGLOCAL BUTTON ▲▲ -->
       <span class="tag"><i class="ph-fill ph-trend-up" aria-hidden="true"></i>W&amp;F Traders</span>
       <h1><span class="b">W&amp;F</span> Traders</h1>
       <div class="motto">TRUST <i></i> TRADE <i></i> GROW</div>
-      <p style="font-size:17px;color:var(--ink-3);max-width:470px;margin:0 0 26px">Make your payment to W&amp;F Traders securely online. Enter your details, confirm the amount and pay by card through PayGlocal.</p>
+      <p style="font-size:17px;color:var(--ink-3);max-width:470px;margin:0 0 26px">Make your payment to W&amp;F Traders securely online. Click Pay Now to go straight to PayGlocal&#39;s secure payment page.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <button type="button" class="btn btn-blue" data-buy style="padding:12px 22px">Make a Payment</button>
         <a class="btn btn-line" href="#how" style="padding:12px 22px">How it works</a>
@@ -210,9 +216,9 @@ footer .base{max-width:1160px;margin:24px auto 0;padding-top:18px;border-top:1px
   <h2 class="h2">Three simple steps</h2>
   <p class="lede">Payments are processed by PayGlocal. Your card details are entered on PayGlocal's secure page and never pass through this website.</p>
   <div class="steps">
-    <div class="step"><div class="n">1</div><h3>Enter your details</h3><p>Click Pay Now and fill in your name, email, WhatsApp number and the amount you are paying.</p></div>
-    <div class="step"><div class="n">2</div><h3>Confirm</h3><p>Check the details, accept the payment policy and continue to payment.</p></div>
-    <div class="step"><div class="n">3</div><h3>Pay with PayGlocal</h3><p>Complete the payment by card on PayGlocal's secure page. Visa, Mastercard and more are accepted.</p></div>
+    <div class="step"><div class="n">1</div><h3>Click Pay Now</h3><p>You are taken straight to PayGlocal&#39;s secure payment page.</p></div>
+    <div class="step"><div class="n">2</div><h3>Enter the payment details</h3><p>Fill in the amount and your card details on the PayGlocal page.</p></div>
+    <div class="step"><div class="n">3</div><h3>Complete the payment</h3><p>Confirm the payment with PayGlocal. Visa, Mastercard and more are accepted.</p></div>
   </div>
 </div></section>
 
@@ -288,45 +294,6 @@ footer .base{max-width:1160px;margin:24px auto 0;padding-top:18px;border-top:1px
   </div>
 </div>
 
-<!-- CHECKOUT -->
-<div class="backdrop" id="checkout">
-  <div class="dialog">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
-      <div><div class="dialog-title">Secure Checkout</div>
-        <div style="font-size:14px;color:var(--ink-3);margin-top:4px">Payment to W&amp;F Traders — enter your amount below</div></div>
-      <button type="button" class="btn btn-icon" data-close="checkout" aria-label="Close checkout"><i class="ph ph-x"></i></button>
-    </div>
-    <form id="ckForm" style="display:grid;gap:14px;margin-top:22px">
-      <div class="field"><label for="ck-name">Full Name</label><input class="input" id="ck-name" placeholder="Your full name"></div>
-      <div class="field"><label for="ck-email">Email Address</label><input class="input" id="ck-email" type="email" placeholder="you@example.com"></div>
-      <div class="field"><label for="ck-phone">WhatsApp Number</label><input class="input" id="ck-phone" placeholder="10-digit number"></div>
-      <div class="field"><label for="ck-amount">Amount (USD)</label><input class="input" id="ck-amount" type="number" min="1" placeholder="Enter amount in USD"></div>
-      <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2);cursor:pointer">
-        <input type="checkbox" id="ck-agree" style="margin-top:3px;accent-color:#1747d1">
-        <span>I understand that all payments are non-refundable.</span></label>
-      <div id="ckError" style="display:none;font-size:13px;color:#a3191e;background:#fdecec;border-radius:var(--radius-sm);padding:10px 12px"></div>
-      <button class="btn btn-blue btn-block" type="submit" id="ckSubmit" style="padding:13px">Continue to payment</button>
-    </form>
-
-    <!-- ▼▼ PAYGLOCAL BUTTON (shown after details are confirmed) ▼▼ -->
-    <div id="payglocalSlot" style="display:none;gap:10px;margin-top:14px">
-      <div style="font-size:12.5px;color:var(--ink-3);text-align:center">Details confirmed. Continue with PayGlocal to complete your payment.</div>
-      <form id="pgEmbed" style="display:grid;justify-items:center"><script src="https://oneclick.payglocal.in/simple.js" data-pb-id="pb_tvNdb66kEtMw"></script></form>
-      <div class="pg-pay" id="pgFallback" style="display:none">
-        <button type="button" class="pg-paybtn" id="pgPayNow">Pay Now</button>
-        <div class="pg-meta">
-          <span><i class="ph ph-credit-card" aria-hidden="true"></i><span><b>Visa</b>, <b>Mastercard</b> &amp; more</span></span>
-          <span><i class="ph-fill ph-shield-check" aria-hidden="true" style="color:#0a5ccf"></i><span>Secured By <b style="color:#0a5ccf">PayGlocal</b></span></span>
-        </div>
-        <div id="pgNote" style="display:none;font-size:12px;color:var(--ink-3);text-align:center">The PayGlocal payment button didn't load. Please refresh the page, or turn off any ad blocker, and try again.</div>
-      </div>
-    </div>
-    <!-- ▲▲ END PAYGLOCAL BUTTON ▲▲ -->
-
-    <div style="margin-top:14px;font-size:12px;color:var(--ink-3);text-align:center"><i class="ph ph-lock-simple" aria-hidden="true"></i> Secured · 256-bit encryption</div>
-  </div>
-</div>
-
 <script>
 /* ── Legal documents ──────────────────────────────────── */
 var LEGAL = {
@@ -381,56 +348,31 @@ var LEGAL = {
   });
 })();
 
-/* ══ PAYMENT GATEWAY ═══════════════════════════════════ */
-function embedRendered(){
-  var embed = document.getElementById('pgEmbed');
-  return Array.prototype.some.call(embed.children, function(c){ return c.tagName !== 'SCRIPT'; });
-}
-function startPayment(){
-  var slot = document.getElementById('payglocalSlot'),
-      fallback = document.getElementById('pgFallback');
-  document.getElementById('ckForm').style.display = 'none';
-  slot.style.display = 'grid';
-  fallback.style.display = 'none';
-  /* PayGlocal's own button shows inside #pgEmbed. If it hasn't drawn
-     anything (script blocked), show the styled fallback button. */
-  setTimeout(function(){ if(!embedRendered()) fallback.style.display = 'grid'; }, 1500);
-}
-document.getElementById('pgPayNow').addEventListener('click', function(){
-  var real = document.querySelector('#pgEmbed button, #pgEmbed a, #pgEmbed input[type=submit], #pgEmbed [role=button]');
-  if(real){ real.click(); return; }
-  if(embedRendered()){ document.getElementById('pgFallback').style.display = 'none'; return; }
-  document.getElementById('pgNote').style.display = 'block';
-});
-
-/* ── Checkout ─────────────────────────────────────────── */
+/* ══ PAYMENT GATEWAY ═══════════════════════════════════
+   PayGlocal's own button renders inside #pgEmbed at the top of the page.
+   Every other Pay Now button clicks it, so buyers go straight to the gateway. */
 (function(){
-  var modal = document.getElementById('checkout'), form = document.getElementById('ckForm'),
-      err = document.getElementById('ckError');
+  var embed = document.getElementById('pgEmbed'),
+      fallback = document.getElementById('pgFallback'),
+      note = document.getElementById('pgNote'),
+      area = document.getElementById('payArea');
+  function rendered(){
+    return Array.prototype.some.call(embed.children, function(c){ return c.tagName !== 'SCRIPT'; });
+  }
+  function realButton(){
+    return embed.querySelector('button, a, input[type=submit], [role=button]');
+  }
+  function goPay(){
+    var real = realButton();
+    if(real){ real.click(); return; }
+    area.scrollIntoView({behavior:'smooth', block:'start'});
+    if(!rendered()){ fallback.style.display = 'grid'; note.style.display = 'block'; }
+  }
+  /* Show the styled copy only if PayGlocal's button hasn't drawn (script blocked). */
+  setTimeout(function(){ if(!rendered()) fallback.style.display = 'grid'; }, 1500);
+  document.getElementById('pgPayNow').addEventListener('click', goPay);
   document.querySelectorAll('[data-buy]').forEach(function(el){
-    el.addEventListener('click', function(e){
-      e.preventDefault();
-      form.style.display = 'grid'; err.style.display = 'none';
-      document.getElementById('payglocalSlot').style.display = 'none';
-      document.getElementById('pgNote').style.display = 'none';
-      modal.classList.add('open');
-    });
-  });
-  function fail(msg){ err.textContent = msg; err.style.display = 'block'; }
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var name = document.getElementById('ck-name').value.trim(),
-        email = document.getElementById('ck-email').value.trim(),
-        phone = document.getElementById('ck-phone').value.replace(/\D/g,''),
-        amount = document.getElementById('ck-amount').value.trim(),
-        agree = document.getElementById('ck-agree').checked;
-    if(!name) return fail('Please enter your full name.');
-    if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) return fail('Please enter a valid email address.');
-    if(!/^\d{10}$/.test(phone)) return fail('Please enter a 10-digit WhatsApp number.');
-    if(!amount || Number(amount) < 1) return fail('Please enter the payment amount in USD.');
-    if(!agree) return fail('Please confirm you understand payments are non-refundable.');
-    err.style.display = 'none';
-    startPayment();
+    el.addEventListener('click', function(e){ e.preventDefault(); goPay(); });
   });
 })();
 
